@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Dashboard Progres Penilaian Siswa">
+  <title>Dashboard Progres Penilaian Siswa</title>
+  <style>
+    :root {
+      /* Sesuaikan jika banner Google masih terlihat / dashboard ikut terpotong. */
+      --google-banner-height: 48px;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      overflow: hidden;
+      background: #f1f5f9;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #fff;
+    }
+    .app-frame iframe {
+      display: block;
+      width: 100%;
+      height: calc(100% + var(--google-banner-height));
+      border: 0;
+      transform: translateY(calc(-1 * var(--google-banner-height)));
+      background: #fff;
+    }
+    .loading {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      gap: 12px;
+      color: #334155;
+      background: #f8fafc;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .spinner {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto;
+      border: 3px solid #cbd5e1;
+      border-top-color: #2563eb;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    .loading.done { opacity: 0; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 600px) {
+      :root { --google-banner-height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-frame">
+    <iframe
+      id="dashboard"
+      title="Dashboard Progres Penilaian Siswa"
+      src="https://script.google.com/macros/s/AKfycbyvC4Sq42BfcGCLmQPUHmLrhHJ1YzlzwoduWGsCacUKWJNiZQQnvK9f141oTqBuZdHpQw/exec"
+      allow="fullscreen"
+      loading="eager"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+  </main>
+  <div class="loading" id="loading" aria-live="polite">
+    <div class="spinner"></div>
+    <strong>Memuat dashboard…</strong>
+    <span>Mohon tunggu sebentar.</span>
+  </div>
+  <script>
+    const frame = document.getElementById('dashboard');
+    const loading = document.getElementById('loading');
+    frame.addEventListener('load', () => {
+      loading.classList.add('done');
+      window.setTimeout(() => loading.remove(), 350);
+    });
+  </script>
+</body>
+</html>
